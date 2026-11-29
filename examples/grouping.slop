@@ -1,0 +1,2 @@
+— Parentheses change the order of operations: (1 + 2) * 3 is 9.
+hallucinate((1 + 2) * 3)✨

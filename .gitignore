@@ -5,3 +5,4 @@ __pycache__/
 .out
 uv.lock
 uv
+node_modules/

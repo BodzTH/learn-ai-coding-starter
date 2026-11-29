@@ -110,6 +110,59 @@ hallucinate(n)✨"""
     assert run(source) == "105\n1\n"
 
 
+def test_loadbearing_reads_and_shadows():
+    source = """loadbearing MAX = 3✨
+hallucinate(MAX)✨
+{
+    loadbearing MAX = 100✨
+    hallucinate(MAX)✨
+}
+hallucinate(MAX)✨"""
+    assert run(source) == "3\n100\n3\n"
+
+
+def test_mutable_inner_binding_may_shadow_loadbearing():
+    source = """loadbearing x = 1✨
+{
+    slop x = 2✨
+    x = 3✨
+    hallucinate(x)✨
+}
+hallucinate(x)✨"""
+    assert run(source) == "3\n1\n"
+
+
+def test_loadbearing_can_hold_a_function():
+    source = """clanker twice(x) {
+    ship x * 2✨
+}
+loadbearing f = twice✨
+hallucinate(f(21))✨"""
+    assert run(source) == "42\n"
+
+
+def test_loadbearing_cannot_be_assigned():
+    source = """loadbearing MAX = 3✨
+MAX = 4✨"""
+    assert fails(source) == "SlopLang runtime error at line 2: cannot assign to loadbearing 'MAX'"
+
+
+def test_failed_loadbearing_assignment_does_not_evaluate_rhs():
+    source = """loadbearing MAX = 3✨
+MAX = hallucinate(4)✨"""
+    result = run_source(source)
+    assert result.stdout == ""
+    assert result.stderr == "SlopLang runtime error at line 2: cannot assign to loadbearing 'MAX'\n"
+    assert result.exit_code == 1
+
+
+def test_undefined_assignment_does_not_evaluate_rhs():
+    result = run_source("missing = hallucinate(1)✨")
+    assert result.stdout == ""
+    assert result.stderr == "SlopLang runtime error at line 1: undefined variable 'missing'\n"
+    assert result.exit_code == 1
+
+
 def test_ship_unwinds_nested_blocks_and_loops():
     source = """clanker find() {
     slop i = 0✨
