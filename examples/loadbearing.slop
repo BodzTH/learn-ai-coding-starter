@@ -1,0 +1,14 @@
+— loadbearing declares an immutable binding.
+loadbearing MAX = 3✨
+loadbearing GREETING = “hello”✨
+
+hallucinate(GREETING)✨
+hallucinate(MAX)✨
+
+— Inner scopes may shadow a loadbearing name.
+{
+    loadbearing MAX = 100✨
+    hallucinate(MAX)✨
+}
+
+hallucinate(MAX)✨

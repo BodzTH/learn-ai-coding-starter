@@ -10,6 +10,14 @@ Files use the `.slop` extension and run with:
 uv run sloperator.py path/to/program.slop
 ```
 
+Check a file's syntax without executing it with:
+
+```bash
+uv run sloperator.py --check path/to/program.slop
+```
+
+A valid file prints nothing and exits `0`; lexical or syntax errors are written to stderr and exit `1`.
+
 ### Example
 
 ```slop
@@ -22,7 +30,7 @@ clanker describe(count) {
     }
 }
 
-slop MAX = 3✨
+loadbearing MAX = 3✨
 slop count = 0✨
 
 ralph count < MAX {
@@ -38,6 +46,7 @@ Prints `small slop` twice, then `big slop`.
 | SlopLang      | Conventional | Meaning                                                 |
 | ------------- | ------------ | ------------------------------------------------------- |
 | `slop`        | `let`        | Declare a mutable variable                              |
+| `loadbearing` | `const`      | Declare an immutable variable                           |
 | `clanker`     | `fn`         | Define a function                                       |
 | `vibe`        | `if`         | Conditional                                             |
 | `nah`         | `else`       | Else branch                                             |
@@ -50,7 +59,7 @@ Prints `small slop` twice, then `big slop`.
 | `✅`          | `true`       | Boolean true literal                                    |
 | `❌`          | `false`      | Boolean false literal                                   |
 
-There are no other reserved words, and no `break`, `continue`, `for`, or `else if`.
+These are the only reserved words; there is no `break`, `continue`, `for`, or `else if`.
 
 ### Source Text
 
@@ -74,16 +83,16 @@ No implicit conversions.
 
 ### Variables
 
-`slop` declares a mutable variable and requires an initializer. A scope cannot declare a name twice, but an inner block may shadow an outer name.
+`slop` declares a mutable variable and `loadbearing` declares an immutable one. Both require an initializer. A scope cannot declare a name twice, but an inner block may shadow an outer name.
 
 ```slop
 slop score = 10✨
-slop LIMIT = 100✨
+loadbearing LIMIT = 100✨
 score = score + 5✨
-score = score + 1✨
+hallucinate(LIMIT)✨
 ```
 
-Assignment is a statement, not an expression: `name = expression✨`. It updates the nearest existing `slop` variable. Reading or assigning an undefined name is a runtime error.
+Assignment is a statement, not an expression: `name = expression✨`. It updates the nearest existing variable, which must be mutable. Assigning to a `loadbearing` name is a runtime error with the message `cannot assign to loadbearing '<name>'`. Reading or assigning an undefined name is a runtime error.
 
 Every brace block is a lexical scope. Assignment searches the current scope, then each enclosing scope.
 

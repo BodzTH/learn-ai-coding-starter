@@ -1,0 +1,2 @@
+— Arithmetic respects precedence: 1 + 2 * 3 is 7.
+hallucinate(1 + 2 * 3)✨
