@@ -1,0 +1,5 @@
+# Parser conventions
+
+- **One method per grammar rule.** Give each grammar production its own `Parser` method, named after the rule, that consumes only that production and returns its AST node. Compose rules by calling the next lower-level rule method (`logic_or` -> `logic_and` -> `equality` -> `term` -> ...); do not inline another rule's parsing loop or combine multiple precedence levels in one method. Keep `match`, `check`, `advance`, and `expect` as shared helpers, not grammar-rule methods.
+
+- **Syntax errors must say what token was found.** Report unexpected tokens through `self.error(...)` directly or via `expect(...)`, with a message describing what was expected. `error()` already appends `, found '<lexeme>'`, or `, but reached end of file` for EOF, so do not add the found token to the message yourself. Avoid raising a bare `SlopSyntaxError` for an unexpected token. For example, `self.expect(TokenType.RIGHT_PAREN, "expected ')' after arguments")` produces: `expected ')' after arguments, found '✨'`. Tests assert these exact messages.

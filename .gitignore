@@ -3,6 +3,6 @@
 .pytest_cache/
 __pycache__/
 .out
-uv.lock
 uv
 node_modules/
+logs/

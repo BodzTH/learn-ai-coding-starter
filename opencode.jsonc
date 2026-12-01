@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "opencode/deepseek-v4.1-flash-free",
+  "model": "opencode/big-pickle",
   "permissions": [
     {
       "action": "shell",
@@ -17,5 +17,23 @@
       "resource": "*",
       "effect": "allow",
     },
+    {
+      "action": "subagent",
+      "resource": "explore",
+      "effect": "deny",
+    },
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny",
+    },
   ],
+  "watcher": {
+    "ignore": ["logs/**"],
+  },
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 10000 },
+    "buffer": 20000,
+  },
 }
