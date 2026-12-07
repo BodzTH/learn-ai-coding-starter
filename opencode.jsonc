@@ -27,6 +27,11 @@
       "resource": "*.env",
       "effect": "deny",
     },
+    {
+      "action": "skill",
+      "resource": "create-test-program",
+      "effect": "ask",
+    },
   ],
   "watcher": {
     "ignore": ["logs/**"],

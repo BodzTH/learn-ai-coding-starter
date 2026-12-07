@@ -19,6 +19,8 @@ uv run ruff check
 uv run ty check
 ```
 
+Run `uv run ruff format` after any code changes.
+
 ## Regression tests
 
 Add a regression test whenever fixing a bug or changing behavior: reproduce the reported case, assert its exact output/error/exit result, and confirm it fails before the fix. Put it near the affected behavior, or in a dedicated test file when it does not fit an existing suite. Also cover new language behavior and edge cases.
