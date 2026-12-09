@@ -75,6 +75,19 @@ hallucinate(x)✨"""
     assert run(source) == "2\n"
 
 
+def test_block_assignment_targets_nearest_shadowing_binding():
+    source = """slop score = 1✨
+{
+    slop score = 2✨
+    {
+        score = 3✨
+    }
+    hallucinate(score)✨
+}
+hallucinate(score)✨"""
+    assert run(source) == "3\n1\n"
+
+
 def test_loop_body_is_a_fresh_scope_each_iteration():
     source = """slop i = 0✨
 ralph i < 3 {

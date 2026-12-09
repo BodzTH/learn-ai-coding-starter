@@ -90,6 +90,14 @@ hallucinate(LIMIT)✨
 
 Assignment is a statement, not an expression: `name = expression✨`. It updates the nearest existing variable, which must be mutable. Assigning to a `loadbearing` name is a runtime error with the message `cannot assign to loadbearing '<name>'`. Reading or assigning an undefined name is a runtime error.
 
+`name += expression✨` is shorthand for `name = name + expression✨`. The right-hand side is evaluated first, then added to the variable's current value using the same rules as the `+` operator: two numbers add, two strings concatenate, and any other combination is a runtime error. It updates the nearest existing mutable variable just like plain assignment.
+
+```slop
+slop score = 10✨
+score += 5✨
+hallucinate(score)✨
+```
+
 Every brace block is a lexical scope. Assignment searches the current scope, then each enclosing scope.
 
 ## Control Flow
