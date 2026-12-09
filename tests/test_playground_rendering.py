@@ -86,6 +86,8 @@ def test_output_pane_shows_stdout_and_runtime_error() -> None:
             text=True,
             timeout=120,
         )
+        if completed.returncode != 0 and "Executable doesn't exist" in completed.stderr:
+            pytest.skip("Playwright's browser is not installed")
         assert completed.returncode == 0, completed.stderr
         result = json.loads(completed.stdout)
         assert result["text"] == (
