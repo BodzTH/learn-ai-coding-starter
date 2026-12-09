@@ -6,3 +6,4 @@ __pycache__/
 uv
 node_modules/
 logs/
+.playwright-mcp/
